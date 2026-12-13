@@ -13,7 +13,7 @@ data class RegistroUsuarioUiState(
     val correo: String = "",
     val password: String = "",
     val confirmacion: String = "",
-    val tipo: TipoUsuario = TipoUsuario.NORMAL,
+    val tipo: TipoUsuario = TipoUsuario.EJECUTIVO_COMERCIAL,
     val codigoAdmin: String = "",
     val errores: Map<String, String> = emptyMap(),
     val registrado: Boolean = false,

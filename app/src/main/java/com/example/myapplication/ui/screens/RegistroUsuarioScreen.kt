@@ -39,6 +39,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplication.ui.theme.*
 import com.example.myapplication.model.TipoUsuario
 import com.example.myapplication.viewmodel.RegistroUsuarioViewModel
+import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.SupervisorAccount
 
 
 @Composable
@@ -66,7 +68,12 @@ fun RegistroUsuarioScreen(
             OpcionTipo(
                 tipo = tipo,
                 seleccionado = s.tipo == tipo,
-                icono = if (tipo == TipoUsuario.NORMAL) Icons.Outlined.Person else Icons.Outlined.AdminPanelSettings,
+                icono = when (tipo) {
+                    TipoUsuario.EJECUTIVO_COMERCIAL -> Icons.Outlined.Person
+                    TipoUsuario.SUPERVISOR_COMERCIAL -> Icons.Outlined.SupervisorAccount
+                    TipoUsuario.GESTOR_ACTIVACIONES -> Icons.Outlined.Campaign
+                    TipoUsuario.ADMINISTRADOR -> Icons.Outlined.AdminPanelSettings
+                },
                 onClick = { viewModel.onTipo(tipo) }
             )
         }

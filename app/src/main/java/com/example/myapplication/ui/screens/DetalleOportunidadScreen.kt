@@ -32,6 +32,7 @@ fun DetalleOportunidadScreen(
 ) {
     val s by viewModel.state.collectAsState()
     val o = s.opportunity
+    val tipo = rememberTipoUsuario()
     var showContact by remember { mutableStateOf(false) }
     var showFollowUp by remember { mutableStateOf(false) }
     var showResult by remember { mutableStateOf(false) }
@@ -47,8 +48,12 @@ fun DetalleOportunidadScreen(
                 actions = {
                     if (o != null) {
                         IconButton(onClick = { showQr = true }) { Icon(Icons.Filled.QrCode, "Mostrar QR") }
-                        IconButton(onClick = { onEdit(o.id) }) { Icon(Icons.Filled.Edit, "Editar") }
-                        IconButton(onClick = { showDelete = true }) { Icon(Icons.Filled.Delete, "Eliminar") }
+                        if (tipo.puedeRegistrarOportunidad || tipo.puedeGestionarEstado) {
+                            IconButton(onClick = { onEdit(o.id) }) { Icon(Icons.Filled.Edit, "Editar") }
+                        }
+                        if (tipo == TipoUsuario.ADMINISTRADOR) {
+                            IconButton(onClick = { showDelete = true }) { Icon(Icons.Filled.Delete, "Eliminar") }
+                        }
                     }
                 }
             )
@@ -104,7 +109,11 @@ fun DetalleOportunidadScreen(
             }
 
             SectionTitle("Estado de la gestión")
-            DropdownField("Cambiar estado", o.status, OpportunityStatus.values().toList(), { it.label }, viewModel::changeStatus, Icons.Filled.Flag)
+            if (tipo.puedeGestionarEstado) {
+                DropdownField("Cambiar estado", o.status, OpportunityStatus.values().toList(), { it.label }, viewModel::changeStatus, Icons.Filled.Flag)
+            } else {
+                Text(o.status.label, fontWeight = FontWeight.Bold)
+            }
 
             // --- Contactos ---
             SectionTitle("Contactos (${s.contacts.size})")
@@ -119,8 +128,10 @@ fun DetalleOportunidadScreen(
                     }
                 }
             }
-            OutlinedButton(onClick = { showContact = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(8.dp)); Text("Agregar contacto")
+            if (tipo.puedeRegistrarOportunidad || tipo.puedeGestionarEstado) {
+                OutlinedButton(onClick = { showContact = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.PersonAdd, null); Spacer(Modifier.width(8.dp)); Text("Agregar contacto")
+                }
             }
 
             // --- Seguimiento ---
@@ -138,8 +149,10 @@ fun DetalleOportunidadScreen(
                     }
                 }
             }
-            OutlinedButton(onClick = { showFollowUp = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.AddTask, null); Spacer(Modifier.width(8.dp)); Text("Registrar acción de seguimiento")
+            if (tipo.puedeRegistrarOportunidad || tipo.puedeGestionarEstado) {
+                OutlinedButton(onClick = { showFollowUp = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.AddTask, null); Spacer(Modifier.width(8.dp)); Text("Registrar acción de seguimiento")
+                }
             }
 
             // --- Resultado ---
@@ -156,9 +169,11 @@ fun DetalleOportunidadScreen(
                     }
                 }
             } ?: EmptyState("Aún sin resultado", "Cuando la activación se realice, registra los datos (ficticios) del resultado.")
-            Button(onClick = { showResult = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.Assessment, null); Spacer(Modifier.width(8.dp))
-                Text(if (s.result == null) "Registrar resultado" else "Actualizar resultado")
+            if (tipo.puedeCoordinarActivaciones) {
+                Button(onClick = { showResult = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Assessment, null); Spacer(Modifier.width(8.dp))
+                    Text(if (s.result == null) "Registrar resultado" else "Actualizar resultado")
+                }
             }
 
             // --- Historial ---

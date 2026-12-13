@@ -195,7 +195,7 @@ class AppDao(private val helper: AppDatabase) {
     private fun Cursor.toUsuario() = Usuario(
         id = int("id"), nombre = string("nombre"), correo = string("correo"),
         passwordHash = string("password_hash"),
-        tipo = enumFrom(string("tipo"), TipoUsuario.NORMAL),
+        tipo = enumFrom(string("tipo"), TipoUsuario.EJECUTIVO_COMERCIAL),
         empresaId = intOrNull("empresa_id")
     )
 

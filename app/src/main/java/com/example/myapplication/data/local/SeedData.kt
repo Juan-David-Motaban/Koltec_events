@@ -45,9 +45,10 @@ object SeedData {
             })
         }
         user("Administrador", ADMIN_CORREO, ADMIN_PASSWORD, TipoUsuario.ADMINISTRADOR, null)
-        user("Ejecutivo Demo", "ejecutivo@demo.cl", DEMO_PASSWORD, TipoUsuario.NORMAL, 1)
-        user("Ejecutiva Demo Dos", "ejecutiva2@demo.cl", DEMO_PASSWORD, TipoUsuario.NORMAL, 3)
-
+        user("Ejecutivo Demo", "ejecutivo@demo.cl", DEMO_PASSWORD, TipoUsuario.EJECUTIVO_COMERCIAL, 1)
+        user("Ejecutiva Demo Dos", "ejecutiva2@demo.cl", DEMO_PASSWORD, TipoUsuario.EJECUTIVO_COMERCIAL, 3)
+        user("Supervisor Demo", "supervisor@demo.cl", DEMO_PASSWORD, TipoUsuario.SUPERVISOR_COMERCIAL, 1)
+        user("Gestor Activaciones Demo", "activaciones@demo.cl", DEMO_PASSWORD, TipoUsuario.GESTOR_ACTIVACIONES, 1)
         // ---- Oportunidades ----
         data class Seed(
             val name: String, val type: OpportunityType, val desc: String, val source: String,
