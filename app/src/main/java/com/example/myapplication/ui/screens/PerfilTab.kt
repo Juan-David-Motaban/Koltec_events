@@ -10,15 +10,23 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapplication.ui.components.AppTextField
 import com.example.myapplication.ui.components.InfoRow
 import com.example.myapplication.viewmodel.PerfilViewModel
+import kotlinx.coroutines.delay
 
-/** Pestaña "Perfil": datos de la cuenta, empresa y cierre de sesión. */
 @Composable
 fun PerfilTab(
     onMiEmpresa: () -> Unit,
@@ -27,7 +35,16 @@ fun PerfilTab(
     viewModel: PerfilViewModel = viewModel()
 ) {
     val s = viewModel.uiState
+    var ver by remember { mutableStateOf(false) }
+    val transformacion = if (ver) VisualTransformation.None else PasswordVisualTransformation()
+
     LaunchedEffect(Unit) { viewModel.cargar() }
+    LaunchedEffect(s.mensaje) {
+        if (s.mensaje != null) {
+            delay(2500)
+            viewModel.cerrarMensaje()
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -46,6 +63,20 @@ fun PerfilTab(
                 InfoRow(Icons.Filled.Business, "Empresa", s.empresa ?: "Sin empresa asociada")
             }
         }
+
+        if (s.mensaje != null) {
+            Text(s.mensaje, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+        }
+
+        OutlinedButton(
+            onClick = viewModel::iniciarEdicion,
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = RoundedCornerShape(15.dp)
+        ) {
+            Icon(Icons.Filled.Edit, null)
+            Spacer(Modifier.width(8.dp))
+            Text("EDITAR PERFIL", fontWeight = FontWeight.Bold)
+        }
         Button(onClick = onMiEmpresa, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(15.dp)) {
             Icon(Icons.Filled.Business, null)
             Spacer(Modifier.width(8.dp))
@@ -60,5 +91,43 @@ fun PerfilTab(
             Spacer(Modifier.width(8.dp))
             Text("CERRAR SESIÓN", fontWeight = FontWeight.Bold)
         }
+    }
+
+    if (s.editando) {
+        AlertDialog(
+            onDismissRequest = viewModel::cancelarEdicion,
+            title = { Text("Editar perfil") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AppTextField(
+                        "Nombre completo", s.nombre, viewModel::onNombre, Icons.Filled.Person,
+                        Modifier.fillMaxWidth(), s.errores["nombre"]
+                    )
+                    Text("Cambiar contraseña (opcional)", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    AppTextField(
+                        "Contraseña actual", s.passwordActual, viewModel::onPasswordActual, Icons.Filled.Lock,
+                        Modifier.fillMaxWidth(), s.errores["passwordActual"], KeyboardType.Password,
+                        visualTransformation = transformacion,
+                        trailing = {
+                            IconButton(onClick = { ver = !ver }) {
+                                Icon(if (ver) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, "Mostrar u ocultar contraseña")
+                            }
+                        }
+                    )
+                    AppTextField(
+                        "Nueva contraseña", s.passwordNueva, viewModel::onPasswordNueva, Icons.Filled.Lock,
+                        Modifier.fillMaxWidth(), s.errores["passwordNueva"], KeyboardType.Password,
+                        visualTransformation = transformacion
+                    )
+                    AppTextField(
+                        "Repetir contraseña", s.confirmacion, viewModel::onConfirmacion, Icons.Filled.Lock,
+                        Modifier.fillMaxWidth(), s.errores["confirmacion"], KeyboardType.Password,
+                        visualTransformation = transformacion
+                    )
+                }
+            },
+            confirmButton = { Button(onClick = viewModel::guardar) { Text("GUARDAR") } },
+            dismissButton = { TextButton(onClick = viewModel::cancelarEdicion) { Text("CANCELAR") } }
+        )
     }
 }

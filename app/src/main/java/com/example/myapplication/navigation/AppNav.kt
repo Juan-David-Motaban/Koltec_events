@@ -20,7 +20,7 @@ import com.example.myapplication.ui.screens.MiEmpresaScreen
 import com.example.myapplication.ui.screens.OrganizacionScreen
 import com.example.myapplication.ui.screens.RegistroUsuarioScreen
 import com.example.myapplication.viewmodel.SplashViewModel
-
+import com.example.myapplication.ui.screens.RecuperarPasswordScreen
 @Composable
 fun AppNav() {
     val navController = rememberNavController()
@@ -41,6 +41,10 @@ fun SetupNavGraph(navController: NavHostController, startDestination: String) {
     ) {
         composable("login") {
             LoginScreen(navController = navController)
+        }
+
+        composable("recuperar") {
+            RecuperarPasswordScreen(onVolver = { navController.popBackStack() })
         }
 
         composable("register") {
