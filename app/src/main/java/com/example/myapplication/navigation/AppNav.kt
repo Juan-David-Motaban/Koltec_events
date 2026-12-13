@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.myapplication.ui.login.LoginScreen
 import com.example.myapplication.ui.screens.DashboardScreen
+import com.example.myapplication.ui.screens.DbViewerScreen
 import com.example.myapplication.ui.screens.DetalleOportunidadScreen
 import com.example.myapplication.ui.screens.FormularioOportunidadScreen
 import com.example.myapplication.ui.screens.MiEmpresaScreen
@@ -92,6 +93,7 @@ fun SetupNavGraph(navController: NavHostController, startDestination: String) {
                 onOpen = { id -> navController.navigate("Oportunidad/$id") },
                 onNueva = { navController.navigate("OportunidadForm/0") },
                 onMiEmpresa = { navController.navigate("MiEmpresa/$username") },
+                onVerBaseDatos = { navController.navigate("DbViewer") },
                 onLogout = {
                     navController.navigate("login") { popUpTo(navController.graph.id) { inclusive = true } }
                 }
@@ -116,6 +118,10 @@ fun SetupNavGraph(navController: NavHostController, startDestination: String) {
                 onBack = { navController.popBackStack() },
                 onSaved = { navController.popBackStack() }
             )
+        }
+
+        composable("DbViewer") {
+            DbViewerScreen(onBack = { navController.popBackStack() })
         }
     }
 }
