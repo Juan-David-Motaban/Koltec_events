@@ -9,6 +9,7 @@ import com.example.myapplication.domain.OpportunityFilter
 import com.example.myapplication.domain.QrContent
 import com.example.myapplication.domain.QrPayload
 import com.example.myapplication.model.*
+import com.example.myapplication.repository.UsuarioRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,7 @@ data class ListaUiState(
 /** Búsqueda y filtros: nombre, fecha, estado, tipo, ubicación, prioridad, organización y responsable. */
 class ListaOportunidadesViewModel : ViewModel() {
     private val repo = App.container.oportunidades
+    private val usuario = UsuarioRepository().buscarPorCorreo(App.container.session.currentUser.orEmpty())
 
     private val filters = MutableStateFlow(ListFilters())
     private val owners = MutableStateFlow<List<Usuario>>(emptyList())
@@ -51,7 +53,9 @@ class ListaOportunidadesViewModel : ViewModel() {
     val state: StateFlow<ListaUiState> = combine(
         repo.observeOpportunities(), filters, owners, organizations, mensaje
     ) { all, f, o, g, m ->
-        ListaUiState(OpportunityFilter.apply(all, f), all.size, f, o, g, m, loading = false)
+        val soloPropias = usuario != null && !usuario.tipo.veTodasLasOportunidades
+        val visibles = if (soloPropias) all.filter { it.owner.equals(usuario?.correo, true) } else all
+        ListaUiState(OpportunityFilter.apply(visibles, f), visibles.size, f, o, g, m, loading = false)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ListaUiState())
 
     fun onQuery(v: String) = filters.update { it.copy(query = v) }

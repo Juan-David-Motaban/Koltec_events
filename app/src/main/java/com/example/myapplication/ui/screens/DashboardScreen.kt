@@ -21,6 +21,7 @@ fun DashboardScreen(
     onLogout: () -> Unit
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    val tipo = rememberTipoUsuario()
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -32,7 +33,7 @@ fun DashboardScreen(
             }
         },
         floatingActionButton = {
-            if (tab != 2) {
+            if (tab != 2 && tipo.puedeRegistrarOportunidad) {
                 FloatingActionButton(onClick = onNueva, containerColor = MaterialTheme.colorScheme.secondary) {
                     Icon(Icons.Filled.Add, contentDescription = "Nueva oportunidad")
                 }

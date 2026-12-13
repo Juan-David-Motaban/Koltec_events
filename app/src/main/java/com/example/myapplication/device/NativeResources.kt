@@ -19,10 +19,6 @@ object PhotoStorage {
     }
 }
 
-/**
- * Recurso nativo 2: ubicación (aproximada, permiso COARSE, opcional).
- * Solo se lee una vez la última posición conocida; nunca se guarda ni se hace seguimiento.
- */
 object LocationHelper {
     @SuppressLint("MissingPermission")
     fun lastKnown(context: Context): Pair<Double, Double>? = try {
