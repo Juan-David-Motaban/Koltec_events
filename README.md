@@ -4,8 +4,23 @@ App Android (Kotlin + Jetpack Compose + Material 3) del caso **DSY1105 · Gesti�
 activaciones corporativas**. Es un MVP académico: **todos los datos son ficticios** (nombres, correos,
 teléfonos, costos y resultados). No se usan RUT, domicilios, correos ni contactos reales.
 
-**Integrantes:** Juan David Motaban - OSVALDO ANTONIO QUIROGA MURCIA
+**Integrantes:** Juan David Motaban - Osvaldo Antonio Quiroga Murcia
 **Trello:** _(enlace al tablero)_
+
+## Requisitos y compatibilidad
+
+| Componente | Versión |
+|---|---|
+| Android Gradle Plugin (AGP) | 9.4.1 |
+| Gradle (wrapper) | 9.6.0 |
+| Kotlin | 2.2.21 |
+| Compose BOM | 2025.10.00 |
+| JDK | 17 o superior |
+| compileSdk / targetSdk | 36 |
+| minSdk | 24 (Android 7.0) |
+
+- Se necesita una versión de Android Studio con soporte para AGP 9.
+- El lector QR requiere Google Play Services (emulador con imagen "Google Play" o teléfono con Play Services).
 
 ## Arquitectura MVVM
 
@@ -14,7 +29,7 @@ model/        Entidades y enums (Opportunity, Usuario, Organizacion, estados, pr
 data/local/   SQLite: AppDatabase (esquema), AppDao (consultas), SeedData (datos ficticios), SessionStore
 repository/   AuthRepository, UsuarioRepository, OrganizacionRepository, OportunidadRepository (flujos reactivos)
 validation/   Validators, FormValidators, OrgValidator  → reglas puras, sin Android ni Compose
-domain/       AlertEngine (alertas), OpportunityFilter (filtros), DateUtils/Hashing
+domain/       AlertEngine (alertas), OpportunityFilter (filtros), DateUtils, QrPayload
 viewmodel/    Estado de cada pantalla (UiState) + lógica; no conocen Compose
 ui/           Pantallas Compose, componentes y tema: solo muestran estado y envían eventos
 navigation/   AppNav (rutas); sin lógica de negocio
@@ -65,7 +80,7 @@ Código para registrar un usuario de administración: `KOLTEC-ADMIN`.
    Para probarlo: abre una empresa u oportunidad, toca el botón QR y escanea esa pantalla con otro teléfono, o
    imprime/guarda el QR y escanéalo con la app (los ids son locales a la base de datos del dispositivo).
 5. Pruebas unitarias: `./gradlew testDebugUnitTest`.
-5. Para probar la ubicación en el emulador: *Extended controls → Location*.
+6. Para probar la ubicación en el emulador: *Extended controls → Location*.
 
 ## Git y planificación
 
