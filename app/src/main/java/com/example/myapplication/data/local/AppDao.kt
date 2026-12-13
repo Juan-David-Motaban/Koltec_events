@@ -34,6 +34,16 @@ class AppDao(private val helper: AppDatabase) {
         return helper.writableDatabase.update("usuarios", v, "LOWER(correo) = LOWER(?)", arrayOf(correo.trim()))
     }
 
+    fun updateUserProfile(correo: String, nombre: String): Int {
+        val v = ContentValues().apply { put("nombre", nombre) }
+        return helper.writableDatabase.update("usuarios", v, "LOWER(correo) = LOWER(?)", arrayOf(correo.trim()))
+    }
+
+    fun updateUserPassword(correo: String, passwordHash: String): Int {
+        val v = ContentValues().apply { put("password_hash", passwordHash) }
+        return helper.writableDatabase.update("usuarios", v, "LOWER(correo) = LOWER(?)", arrayOf(correo.trim()))
+    }
+
     // ---------- Organizaciones ----------
     fun getOrganizations(): List<Organizacion> =
         helper.readableDatabase.rawQuery("SELECT * FROM organizaciones ORDER BY nombre", null)
