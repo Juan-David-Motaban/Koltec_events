@@ -18,6 +18,7 @@ fun DashboardScreen(
     onOpen: (Long) -> Unit,
     onNueva: () -> Unit,
     onMiEmpresa: () -> Unit,
+    onVerBaseDatos: () -> Unit, // NUEVO
     onLogout: () -> Unit
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -45,7 +46,12 @@ fun DashboardScreen(
             when (current) {
                 0 -> InicioTab(onOpen = onOpen, onMiEmpresa = onMiEmpresa, modifier = m)
                 1 -> OportunidadesTab(onOpen = onOpen, modifier = m)
-                else -> PerfilTab(onMiEmpresa = onMiEmpresa, onLogout = onLogout, modifier = m)
+                else -> PerfilTab(
+                    onMiEmpresa = onMiEmpresa,
+                    onVerBaseDatos = onVerBaseDatos, // NUEVO
+                    onLogout = onLogout,
+                    modifier = m
+                )
             }
         }
     }

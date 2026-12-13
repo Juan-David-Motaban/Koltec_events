@@ -22,6 +22,7 @@ import com.example.myapplication.viewmodel.PerfilViewModel
 @Composable
 fun PerfilTab(
     onMiEmpresa: () -> Unit,
+    onVerBaseDatos: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PerfilViewModel = viewModel()
@@ -50,6 +51,18 @@ fun PerfilTab(
             Icon(Icons.Filled.Business, null)
             Spacer(Modifier.width(8.dp))
             Text("MI EMPRESA", fontWeight = FontWeight.Bold)
+        }
+        // NUEVO: la base de datos solo la ve la cuenta "admin"
+        if (s.usuario?.correo.equals("admin", ignoreCase = true)) {
+            OutlinedButton(
+                onClick = onVerBaseDatos,
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = RoundedCornerShape(15.dp)
+            ) {
+                Icon(Icons.Filled.Storage, null)
+                Spacer(Modifier.width(8.dp))
+                Text("VER BASE DE DATOS", fontWeight = FontWeight.Bold)
+            }
         }
         OutlinedButton(
             onClick = { viewModel.cerrarSesion(); onLogout() },
