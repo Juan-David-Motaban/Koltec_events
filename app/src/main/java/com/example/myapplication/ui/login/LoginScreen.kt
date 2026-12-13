@@ -138,7 +138,7 @@ fun LoginScreen(
                     Text(text = "Recordar sesión", fontSize = 13.sp, color = TextDark)
                 }
 
-                TextButton(onClick = { /* Acción recuperar contraseña */ }) {
+                TextButton(onClick = { navController.navigate("recuperar") }) {
                     Text(
                         text = "¿Olvidaste tu contraseña?",
                         fontSize = 13.sp,
