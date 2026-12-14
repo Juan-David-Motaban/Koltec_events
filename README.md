@@ -86,3 +86,4 @@ Código para registrar un usuario de administración: `KOLTEC-ADMIN`.
 
 - Commits pequeños y descriptivos (ej.: "Agrega filtros de oportunidades por estado y comuna").
 - Tablero Trello con columnas *Por hacer / En curso / Hecho* y tareas asignadas a cada integrante.
+- https://trello.com/invite/b/6ade64583218d46d57b852e7/ATTIb141bdb2f70bd1fd1e3777d15beb867a809F7333/koltecevents
